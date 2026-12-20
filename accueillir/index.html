@@ -25,8 +25,8 @@
       <a href="#prevoir">À prévoir</a>
       <a href="../index.html">Tout le domaine</a>
       <a href="../visite/index.html">Visite guidée</a>
+      <a class="entete__dossier" href="#contact">Demander le dossier</a>
     </nav>
-    <span class="entete__prix">455 000 €</span>
     <a class="bouton" href="#contact">Demander le dossier</a>
     <button class="entete__menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   </div>
@@ -36,9 +36,8 @@
 
 <section class="ouverture ouverture--angle">
   <div class="ouverture__media" data-clip="../assets/video/simu/proj-table-cour">
-    <img src="../assets/img/proj-table-cour-1400.webp" srcset="../assets/img/proj-table-cour-800.webp 800w, ../assets/img/proj-table-cour-1400.webp 1400w, ../assets/img/proj-table-cour-2200.webp 2200w" sizes="100vw" width="2336" height="1744" alt="Projection : une longue table dressée sur la pelouse devant le moulin, un soir d’été, sous une guirlande de lumières" fetchpriority="high">
+    <img src="../assets/img/proj-table-cour-1400.webp" srcset="../assets/img/proj-table-cour-800.webp 800w, ../assets/img/proj-table-cour-1400.webp 1400w, ../assets/img/proj-table-cour-2200.webp 2200w" sizes="100vw" width="2336" height="1744" alt="Une longue table dressée sur la pelouse devant le moulin, un soir d’été, sous une guirlande de lumières" fetchpriority="high">
   </div>
-  <span class="projection projection--ouverture">Projection</span>
   <div class="cadre ouverture__int">
     <h1 class="ouverture__titre"><span>Un moulin</span><span>pour recevoir</span></h1>
     <div class="ouverture__bas">
@@ -57,7 +56,7 @@
       <h2 class="titre">Trois maisons autour d’une cour</h2>
       <div class="recit">
         <p>Le moulin, la maison de maître, la dépendance : chacun a son entrée, ses chambres, sa vue. On peut habiter l’un et ouvrir les deux autres. Ou recevoir une grande famille entière, sans que personne se marche dessus.</p>
-        <p>Depuis 1968, la maison a surtout servi à cela : accueillir la famille et les amis, tout l’été. Les lieux sont faits pour le nombre.</p>
+        <p>Depuis 1968, la maison a surtout servi à cela : accueillir la famille et les amis, tout l’été. On y a toujours été nombreux.</p>
       </div>
     </div>
     <figure class="arrivee__gravure">
@@ -93,16 +92,21 @@
         </div>
       </div>
     </div>
-    <div class="paire">
-      <figure>
-        <img src="../assets/img/chambre-poutres-1400.webp" srcset="../assets/img/chambre-poutres-800.webp 800w, ../assets/img/chambre-poutres-1400.webp 1400w, ../assets/img/chambre-poutres-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 46vw" width="2336" height="1744" alt="Une chambre du moulin, poutres apparentes et murs blancs, telle qu’elle est aujourd’hui" loading="lazy" decoding="async" data-zoom="../assets/img/chambre-poutres-2200.webp">
-        <figcaption>Une chambre du moulin, aujourd’hui.</figcaption>
+    <div class="grille demain">
+      <figure class="compare demain__image" data-compare>
+        <div class="compare__cadre">
+          <div class="compare__avant"><img src="../assets/img/chambre-poutres-1400.webp" srcset="../assets/img/chambre-poutres-800.webp 800w, ../assets/img/chambre-poutres-1400.webp 1400w, ../assets/img/chambre-poutres-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 62vw" width="2336" height="1744" alt="Une chambre du moulin, poutres apparentes et murs blancs, avec ses deux lits" loading="lazy" decoding="async"></div>
+          <div class="compare__apres" data-clip="../assets/video/simu/proj-chambre-hotes"><img src="../assets/img/proj-chambre-hotes-1400.webp" srcset="../assets/img/proj-chambre-hotes-800.webp 800w, ../assets/img/proj-chambre-hotes-1400.webp 1400w, ../assets/img/proj-chambre-hotes-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 62vw" width="2336" height="1744" alt="La même chambre aménagée en chambre d’hôtes : grand lit, linge de lin et tapis de laine" loading="lazy" decoding="async"></div>
+          <span class="compare__mot compare__mot--avant">Aujourd’hui</span>
+          <span class="compare__mot compare__mot--apres">Demain</span>
+          <input class="compare__curseur" type="range" min="0" max="100" value="50" step="any" aria-label="Faire glisser pour passer d’aujourd’hui à demain">
+          <span class="compare__poignee" aria-hidden="true"></span>
+        </div>
       </figure>
-      <figure>
-        <span class="projection">Projection</span>
-        <div class="anime" data-clip="../assets/video/simu/proj-chambre-hotes"><img src="../assets/img/proj-chambre-hotes-1400.webp" srcset="../assets/img/proj-chambre-hotes-800.webp 800w, ../assets/img/proj-chambre-hotes-1400.webp 1400w, ../assets/img/proj-chambre-hotes-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2336" height="1744" alt="Projection : la même chambre aménagée en chambre d’hôtes, grand lit, linge de lin et tapis de laine" loading="lazy" decoding="async" data-zoom="../assets/img/proj-chambre-hotes-2200.webp"></div>
-        <figcaption>La même, en chambre d’hôtes. Seuls le mobilier, le linge et le sol ont changé.</figcaption>
-      </figure>
+      <div class="demain__texte">
+        <h3 class="sous-titre">Une chambre du moulin, avant et après</h3>
+        <div class="texte"><p>Faites glisser le curseur. Les poutres, la fenêtre et les murs sont les mêmes : seuls le lit, le linge et le sol ont changé.</p></div>
+      </div>
     </div>
     <dl class="fiche" style="margin-top:clamp(3rem,7vw,6rem)">
       <div><dt>Le moulin</dt><dd>Trois chambres, dont une chambre-salon de 32 m² avec sa terrasse</dd></div>
@@ -116,10 +120,16 @@
 <section class="bloc craie" id="tables">
   <div class="cadre">
     <div class="grille duo duo--inverse">
-      <figure class="duo__image">
-        <span class="projection">Projection</span>
-        <div class="anime" data-clip="../assets/video/simu/proj-table-veranda"><img src="../assets/img/proj-table-veranda-1400.webp" srcset="../assets/img/proj-table-veranda-800.webp 800w, ../assets/img/proj-table-veranda-1400.webp 1400w, ../assets/img/proj-table-veranda-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2336" height="1744" alt="Projection : une longue table de ferme dressée pour dix dans la véranda en arche, face à la prairie" loading="lazy" decoding="async" data-zoom="../assets/img/proj-table-veranda-2200.webp"></div>
-        <figcaption>La véranda en arche, dressée pour dix. La pièce et la vue sont celles d’aujourd’hui.</figcaption>
+      <figure class="duo__image compare" data-compare>
+        <div class="compare__cadre">
+          <div class="compare__avant"><img src="../assets/img/veranda-1400.webp" srcset="../assets/img/veranda-800.webp 800w, ../assets/img/veranda-1400.webp 1400w, ../assets/img/veranda-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2336" height="1744" alt="La véranda en arche du moulin, avec son baby-foot, face à la prairie" loading="lazy" decoding="async"></div>
+          <div class="compare__apres" data-clip="../assets/video/simu/proj-table-veranda"><img src="../assets/img/proj-table-veranda-1400.webp" srcset="../assets/img/proj-table-veranda-800.webp 800w, ../assets/img/proj-table-veranda-1400.webp 1400w, ../assets/img/proj-table-veranda-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2336" height="1744" alt="La même véranda : une longue table de ferme dressée pour dix, face à la prairie" loading="lazy" decoding="async"></div>
+          <span class="compare__mot compare__mot--avant">Aujourd’hui</span>
+          <span class="compare__mot compare__mot--apres">Demain</span>
+          <input class="compare__curseur" type="range" min="0" max="100" value="50" step="any" aria-label="Faire glisser pour passer d’aujourd’hui à demain">
+          <span class="compare__poignee" aria-hidden="true"></span>
+        </div>
+        <figcaption>La véranda en arche, aujourd’hui et dressée pour dix.</figcaption>
       </figure>
       <div class="duo__texte">
         <h2 class="titre">Les tables</h2>
@@ -132,11 +142,11 @@
     <div class="paire paire--inverse">
       <figure>
         <img src="../assets/img/salle-a-manger-1400.webp" srcset="../assets/img/salle-a-manger-800.webp 800w, ../assets/img/salle-a-manger-1400.webp 1400w, ../assets/img/salle-a-manger-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2336" height="1744" alt="La salle à manger du moulin : grande cheminée de pierre, poutres, table de ferme" loading="lazy" decoding="async" data-zoom="../assets/img/salle-a-manger-2200.webp">
-        <figcaption>La salle à manger du moulin, telle qu’elle est.</figcaption>
+        <figcaption>La salle à manger du moulin.</figcaption>
       </figure>
       <figure>
         <img src="../assets/img/grange-1400.webp" srcset="../assets/img/grange-800.webp 800w, ../assets/img/grange-1400.webp 1400w, ../assets/img/grange-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 46vw" width="2336" height="1744" alt="La grande grange en tuffeau et ses hautes portes de bois" loading="lazy" decoding="async" data-zoom="../assets/img/grange-2200.webp">
-        <figcaption>La grande grange : un volume à imaginer.</figcaption>
+        <figcaption>La grande grange, pour les jours où l’on est très nombreux.</figcaption>
       </figure>
     </div>
   </div>
@@ -147,7 +157,7 @@
     <div>
       <h2 class="titre">Ce que vos hôtes feront ici</h2>
       <div class="texte recit">
-        <p>Rien, d’abord. Puis le canoë, la pêche, le tour de l’île, la salle des machines. Et, à moins d’une heure, la Brenne, Loches et les thermes de La Roche-Posay.</p>
+        <p>Du canoë, de la pêche, le tour de l’île, la visite de la salle des machines. Et à moins d’une heure, la Brenne, Loches et les thermes de La Roche-Posay.</p>
       </div>
     </div>
     <div class="fil__commandes">
@@ -188,7 +198,7 @@
     <div class="etat__tete">
       <h2 class="titre">Ce qu’il faut prévoir</h2>
       <div class="recit">
-        <p>Ouvrir une maison d’hôtes ici est un projet de travaux, pas une reprise d’activité. Le prix en tient compte. Voici les postes, sans rien arrondir.</p>
+        <p>Ouvrir une maison d’hôtes ici demande des travaux : on ne reprend pas une activité qui tourne déjà. Le prix en tient compte. Voici les postes, un par un.</p>
       </div>
     </div>
     <div class="etat__listes">
@@ -238,9 +248,10 @@
     <div class="contact__texte">
       <h2 class="titre">Venir voir le moulin</h2>
       <div class="recit">
-        <p>Bernard vous reçoit sur rendez-vous et vous fait faire le tour du domaine, de la salle des machines jusqu’à l’île.</p>
-        <p>Avant de prendre la route, demandez le dossier : vous saurez exactement ce que vous venez voir.</p>
+        <p>Bernard vous reçoit sur rendez-vous et vous fait faire le tour complet, de la salle des machines jusqu’à l’île.</p>
+        <p>Le mieux est de demander d’abord le dossier : vous saurez ce que vous venez voir.</p>
       </div>
+      <p class="contact__prix">455 000 €<span>Vente directe par la famille.</span></p>
       <ul>
         <li>Plans des bâtiments et plan du domaine</li>
         <li>Diagnostics techniques d’avril 2026</li>
@@ -309,7 +320,7 @@
     </div>
     <div>
       <p>Vente directe par les propriétaires. Prix : 455 000 €. Bien non soumis au diagnostic de performance énergétique. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : <a href="https://www.georisques.gouv.fr" rel="noopener">www.georisques.gouv.fr</a>.</p>
-      <p>Les photographies ont été retouchées : lumière, saison, rangement des pièces, entretien des abords. Les bâtiments et leurs volumes sont ceux que vous verrez sur place. Les images signalées « Projection », fixes ou animées, montrent un aménagement possible, pas l’état actuel, et ne sont pas contractuelles. Les gravures du moulin, du domaine et du rouet sont dessinées d’après les photographies ; les autres sont des illustrations.</p>
+      <p>Certaines images montrent un aménagement possible du domaine, et non son état actuel.</p>
     </div>
   </div>
 </footer>

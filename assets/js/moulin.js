@@ -145,6 +145,220 @@
     });
   }
 
+  /* Survol du domaine : la section reste à l'écran pendant que la vue glisse d'un lieu à l'autre.
+     La position dans la page donne l'avancement ; rien n'est joué tout seul. */
+  document.querySelectorAll("[data-survol]").forEach(function (sec) {
+    if (calme) return;
+    var ecran = sec.querySelector(".survol__ecran");
+    var cadre = sec.querySelector(".survol__plan");
+    var toile = cadre ? cadre.querySelector(".survol__toile") : null;
+    var img = toile ? toile.querySelector("img") : null;
+    var arrets = Array.prototype.slice.call(sec.querySelectorAll(".survol__arrets li"));
+    if (!toile || !img || arrets.length < 2) return;
+    var pts = arrets.map(function (li) {
+      return { x: +li.getAttribute("data-x"), y: +li.getAttribute("data-y"), z: +li.getAttribute("data-z"), entier: li.hasAttribute("data-entier") };
+    });
+    // le bas de l'image (échelle graphique) reste hors champ : on ne garde que 90 % de sa hauteur
+    var ratio = (+img.getAttribute("width") || 2400) / ((+img.getAttribute("height") || 1070) * 0.9);
+    var lieux = document.createElement("div");
+    lieux.className = "survol__lieux";
+    var boutons = arrets.map(function (li, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = li.querySelector("h3").textContent;
+      b.addEventListener("click", function () {
+        var haut = sec.getBoundingClientRect().top + window.scrollY;
+        var course = sec.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: haut + course * (i / (arrets.length - 1)) + 2, behavior: "smooth" });
+      });
+      lieux.appendChild(b);
+      return b;
+    });
+    sec.querySelector(".survol__int").appendChild(lieux);
+    sec.style.setProperty("--arrets", arrets.length - 1);
+    sec.classList.add("est-anime");
+
+    var L = 0, H = 0, W0 = 0, H0 = 0, actif = -1;
+    function mesurer() {
+      L = cadre.clientWidth; H = cadre.clientHeight;
+      W0 = L; H0 = L / ratio;
+      toile.style.width = W0 + "px"; toile.style.height = H0 + "px";
+    }
+    function vue(p) {
+      // échelle : l'image couvre l'écran ; la vue d'ensemble, elle, montre presque toute la largeur
+      var couvre = Math.max(L / W0, H / H0);
+      // (sur un cadre étroit, l'ensemble est un peu resserré et le grossissement plafonné, pour rester net)
+      var s = p.entier ? Math.min(couvre, Math.max(1.04, couvre * 0.8)) : Math.min(couvre * p.z, Math.max(couvre, 2.3));
+      return { s: s, x: p.x, y: p.y };
+    }
+    function poser(v) {
+      var w = W0 * v.s, h = H0 * v.s;
+      var tx = L / 2 - v.x * w, ty = H / 2 - v.y * h;
+      tx = w <= L ? (L - w) / 2 : Math.min(0, Math.max(L - w, tx));
+      ty = h <= H ? 0 : Math.min(0, Math.max(H - h, ty));
+      toile.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + v.s.toFixed(4) + ")";
+    }
+    function avancer() {
+      var r = sec.getBoundingClientRect();
+      var course = sec.offsetHeight - window.innerHeight;
+      if (r.bottom < 0 || r.top > window.innerHeight || course <= 0) return;
+      var t = Math.min(1, Math.max(0, -r.top / course)) * (arrets.length - 1);
+      var i = Math.min(arrets.length - 2, Math.floor(t));
+      var f = Math.min(1, Math.max(0, (t - i - 0.22) / 0.56));
+      f = f * f * (3 - 2 * f);
+      var a = vue(pts[i]), b = vue(pts[i + 1]);
+      poser({ s: a.s + (b.s - a.s) * f, x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+      var n = Math.round(t);
+      if (n !== actif) {
+        actif = n;
+        arrets.forEach(function (li, k) { li.classList.toggle("est-la", k === n); });
+        boutons.forEach(function (b, k) { if (k === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      }
+    }
+    var enCours = false;
+    function demander() { if (!enCours) { enCours = true; requestAnimationFrame(function () { enCours = false; avancer(); }); } }
+    mesurer(); avancer();
+    window.addEventListener("scroll", demander, { passive: true });
+    window.addEventListener("resize", function () { mesurer(); actif = -1; avancer(); });
+  });
+
+  /* Aujourd'hui / demain : le curseur découvre l'image de droite */
+  document.querySelectorAll("[data-compare]").forEach(function (fig) {
+    var cadre = fig.querySelector(".compare__cadre");
+    var curseur = fig.querySelector(".compare__curseur");
+    if (!cadre || !curseur) return;
+    function poser(v) {
+      cadre.style.setProperty("--p", v + "%");
+      cadre.classList.toggle("est-a-gauche", v < 16);
+      cadre.classList.toggle("est-a-droite", v > 84);
+    }
+    curseur.addEventListener("input", function () { touche = true; poser(+curseur.value); });
+    var touche = false;
+    poser(+curseur.value);
+    // un seul geste de démonstration, la première fois que l'image arrive à l'écran
+    if (!calme && "IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) return;
+        obs.disconnect();
+        var debut = null, de = 88, a = +curseur.value;
+        function pas(ts) {
+          if (touche) return;
+          if (debut === null) debut = ts;
+          var k = Math.min(1, (ts - debut) / 1300);
+          k = 1 - Math.pow(1 - k, 3);
+          var v = de + (a - de) * k;
+          curseur.value = v; poser(v);
+          if (k < 1) requestAnimationFrame(pas);
+        }
+        poser(de);
+        requestAnimationFrame(pas);
+      }, { threshold: 0.45 });
+      obs.observe(cadre);
+    }
+  });
+
+  /* Carte de situation : choisir une destination trace le trajet depuis le moulin */
+  (function () {
+    var carte = document.querySelector("svg.carte");
+    var liste = document.querySelector(".trajets");
+    if (!carte || !liste) return;
+    var lignes = liste.querySelectorAll("div[data-ville]");
+    if (!lignes.length) return;
+    var M = [298.5, 326.3];
+    // point d'arrivée, puis centre de l'étiquette qui porte le temps de trajet
+    var VILLES = {
+      "Tours": { pts: [[213.9, 72.7]], e: [262, 66] },
+      "Loches": { pts: [[308.4, 190.9]], e: [268, 186] },
+      "Châtellerault": { pts: [[169.2, 333.1]], e: [169, 306] },
+      "Poitiers": { pts: [[105.4, 440.9]], e: [105, 466] },
+      "La Roche-Posay": { pts: [[251.1, 346.8]], e: [226, 322] },
+      "Paris": { pts: [[213.9, 72.7], [309.9, -7.3]], e: [372, 8], mot: "Paris, " },
+      "Preuilly": { onde: true, e: [222, 292], mot: "Preuilly, " }
+    };
+    var points = {};
+    carte.querySelectorAll("circle.carte__ville").forEach(function (c) {
+      points[(+c.getAttribute("cx")).toFixed(1) + "," + (+c.getAttribute("cy")).toFixed(1)] = c;
+    });
+    var calque = el("g", { "aria-hidden": "true" });
+    var premiereVille = carte.querySelector("circle.carte__ville");
+    premiereVille.parentNode.insertBefore(calque, premiereVille);
+    var trait = el("path", { class: "carte__trajet", d: "" }, calque);
+    var onde = el("circle", { class: "carte__onde", cx: M[0], cy: M[1], r: 0 }, calque);
+    var temps = el("g", { class: "carte__temps", "aria-hidden": "true" }, carte);
+    var fond = el("rect", { rx: 2, height: 26 }, temps);
+    var texte = el("text", {}, temps);
+    var choisi = null;
+
+    function choisir(nom) {
+      var v = VILLES[nom];
+      if (!v || choisi === nom) return;
+      choisi = nom;
+      var duree = "";
+      lignes.forEach(function (l) {
+        var oui = l.getAttribute("data-ville") === nom;
+        l.classList.toggle("est-choisi", oui);
+        l.setAttribute("aria-pressed", oui ? "true" : "false");
+        if (oui) duree = l.querySelector("dd").textContent;
+      });
+      liste.classList.add("a-un-choix");
+      for (var k in points) points[k].classList.remove("est-choisi");
+      temps.classList.remove("est-la");
+      trait.style.transition = "none";
+      if (v.onde) {
+        trait.setAttribute("d", "");
+        onde.setAttribute("r", 24);
+        onde.style.opacity = 1;
+        if (!calme && onde.animate) onde.animate([{ r: 11, opacity: .2 }, { r: 24, opacity: 1 }], { duration: 700, easing: "ease-out" });
+      } else {
+        onde.style.opacity = 0;
+        var d = "M" + M[0] + " " + M[1];
+        v.pts.forEach(function (p) { d += " L" + p[0] + " " + p[1]; });
+        trait.setAttribute("d", d);
+        var long = trait.getTotalLength();
+        trait.style.strokeDasharray = long;
+        trait.style.strokeDashoffset = calme ? 0 : long;
+        trait.getBoundingClientRect();
+        if (!calme) { trait.style.transition = "stroke-dashoffset .75s cubic-bezier(.3,.7,.2,1)"; trait.style.strokeDashoffset = 0; }
+        var c = points[v.pts[0][0].toFixed(1) + "," + v.pts[0][1].toFixed(1)];
+        if (c) c.classList.add("est-choisi");
+      }
+      texte.textContent = (v.mot || "") + duree;
+      texte.setAttribute("x", v.e[0]); texte.setAttribute("y", v.e[1] + 5);
+      var larg = texte.getComputedTextLength() + 18;
+      fond.setAttribute("x", v.e[0] - larg / 2); fond.setAttribute("y", v.e[1] - 13); fond.setAttribute("width", larg);
+      temps.getBoundingClientRect();
+      temps.classList.add("est-la");
+    }
+
+    lignes.forEach(function (l) {
+      var nom = l.getAttribute("data-ville");
+      l.setAttribute("tabindex", "0");
+      l.setAttribute("role", "button");
+      l.setAttribute("aria-pressed", "false");
+      l.addEventListener("mouseenter", function () { choisir(nom); });
+      l.addEventListener("focus", function () { choisir(nom); });
+      l.addEventListener("click", function () { choisir(nom); });
+      l.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choisir(nom); } });
+    });
+    // les villes de la carte se choisissent aussi
+    Object.keys(VILLES).forEach(function (nom) {
+      var v = VILLES[nom];
+      if (!v.pts || v.pts.length !== 1) return;
+      var cible = el("circle", { class: "carte__cible", cx: v.pts[0][0], cy: v.pts[0][1], r: 22 }, carte);
+      cible.addEventListener("mouseenter", function () { choisir(nom); });
+      cible.addEventListener("click", function () { choisir(nom); });
+    });
+    // à l'arrivée de la carte à l'écran, un premier trajet montre le principe
+    if ("IntersectionObserver" in window) {
+      var vu = new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) return;
+        vu.disconnect();
+        if (!choisi) choisir("Châtellerault");
+      }, { threshold: 0.5 });
+      vu.observe(carte);
+    }
+  })();
+
   /* Plan du domaine : sur petit écran, il s'ouvre centré sur les bâtiments */
   function centrerPlans() {
     document.querySelectorAll(".plan__carte").forEach(function (c) {
@@ -230,7 +444,7 @@
         d.get("message") || ""
       ];
       if (!ADRESSE_CONTACT) {
-        etat.textContent = "Maquette : le formulaire n’est pas encore relié à une adresse.";
+        etat.textContent = "Le formulaire n’est pas encore en service.";
         return;
       }
       window.location.href = "mailto:" + ADRESSE_CONTACT +

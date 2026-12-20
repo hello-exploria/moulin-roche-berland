@@ -25,8 +25,8 @@
       <a href="#prevoir">À prévoir</a>
       <a href="../index.html">Tout le domaine</a>
       <a href="../visite/index.html">Visite guidée</a>
+      <a class="entete__dossier" href="#contact">Demander l’étude</a>
     </nav>
-    <span class="entete__prix">455 000 €</span>
     <a class="bouton" href="#contact">Demander le dossier</a>
     <button class="entete__menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   </div>
@@ -41,7 +41,7 @@
   <div class="cadre ouverture__int">
     <h1 class="ouverture__titre"><span>Ici, l’eau travaille</span><span>depuis cinq siècles</span></h1>
     <div class="ouverture__bas">
-      <p class="ouverture__chapo">Un droit d’eau fondé en titre, reconnu en 2022. Une roue Poncelet qui tourne toujours. Une étude hydroélectrique déjà menée. Sur la Claise, en Touraine.</p>
+      <p class="ouverture__chapo">Un droit d’eau fondé en titre et reconnu en 2022, une roue Poncelet qui tourne toujours et une étude hydroélectrique déjà menée. Sur la Claise, en Touraine.</p>
       <div class="ouverture__actions">
         <a class="bouton bouton--clair" href="#contact">Demander l’étude</a>
         <a class="bouton bouton--trait" href="../visite/index.html">Suivre la visite guidée</a>
@@ -66,9 +66,12 @@
   </div>
 </section>
 
-<figure class="plein">
-  <img src="../assets/img/moulin-roue-1400.webp" srcset="../assets/img/moulin-roue-800.webp 800w, ../assets/img/moulin-roue-1400.webp 1400w, ../assets/img/moulin-roue-2200.webp 2200w" sizes="100vw" width="2336" height="1744" alt="Le moulin et sa grande roue à aubes en bois, dans la lumière de fin d’après-midi" loading="lazy" decoding="async" data-zoom="../assets/img/moulin-roue-2200.webp">
-  <figcaption>La roue Poncelet, au pignon du moulin.</figcaption>
+<figure class="plein plein--titre">
+  <img src="../assets/img/moulin-roue-1400.webp" srcset="../assets/img/moulin-roue-800.webp 800w, ../assets/img/moulin-roue-1400.webp 1400w, ../assets/img/moulin-roue-2200.webp 2200w" sizes="100vw" width="2336" height="1744" alt="Le moulin et sa grande roue à aubes en bois, dans la lumière de fin d’après-midi" loading="lazy" decoding="async">
+  <div class="plein__titre"><div class="cadre">
+    <h2 class="titre">La roue Poncelet</h2>
+    <p>Elle est au pignon du moulin : 5,46 mètres de diamètre, quarante aubes, et elle tourne toujours.</p>
+  </div></div>
 </figure>
 
 <section class="bloc bloc--serre craie">
@@ -82,10 +85,18 @@
   </div>
 </section>
 
-<section class="bloc sombre" id="etude">
-  <div class="cadre">
+<figure class="plein plein--titre" id="etude">
+  <video data-bande autoplay muted loop playsinline preload="metadata" poster="../assets/img/deversoir-1400.webp" aria-label="L’eau de la Claise franchit le déversoir du moulin">
+    <source src="../assets/video/deversoir.mp4" type="video/mp4">
+  </video>
+  <div class="plein__titre"><div class="cadre">
     <h2 class="titre">Ce que dit l’étude</h2>
-    <p class="recit texte" style="margin-top:1.5rem">Une étude de préfaisabilité hydroélectrique a été menée en 2022. Elle compare deux façons de produire du courant ici. Ce sont des estimations, pas des devis.</p>
+    <p>Menée en 2022, elle compare deux façons de produire du courant avec l’eau de la Claise.</p>
+  </div></div>
+</figure>
+<section class="bloc bloc--serre sombre">
+  <div class="cadre">
+    <p class="recit texte">C’est une étude de préfaisabilité : les chiffres qui suivent sont des estimations, pas des devis.</p>
     <div class="comparaison">
       <div>
         <h3>Garder la roue</h3>
@@ -109,12 +120,6 @@
   </div>
 </section>
 
-<figure class="plein">
-  <video data-bande autoplay muted loop playsinline preload="metadata" poster="../assets/img/deversoir-1400.webp" aria-label="L’eau de la Claise franchit le déversoir du moulin">
-    <source src="../assets/video/deversoir.mp4" type="video/mp4">
-  </video>
-  <figcaption>Le déversoir, sur la Claise.</figcaption>
-</figure>
 
 <section class="bloc" id="machine">
   <div class="cadre">
@@ -127,7 +132,7 @@
         <h2 class="titre">Une machinerie complète</h2>
         <div class="texte">
           <p>Rien n’a été démonté depuis que le moulin a cessé de moudre. Les rouets de fonte et leurs dents de bois, les meules, les poulies, les courroies : tout est en place, sur trois niveaux.</p>
-          <p>Pour qui aime la mécanique, c’est un musée privé. Pour qui veut produire, c’est la preuve que l’ouvrage a toujours fonctionné.</p>
+          <p>Les amateurs de mécanique y passeront des heures. Et pour un projet de production, c’est la preuve que l’ouvrage a toujours fonctionné.</p>
         </div>
       </div>
     </div>
@@ -221,9 +226,10 @@
     <div class="contact__texte">
       <h2 class="titre">Venir voir le moulin</h2>
       <div class="recit">
-        <p>Bernard vous reçoit sur rendez-vous et vous fait faire le tour du domaine, de la salle des machines jusqu’à l’île.</p>
-        <p>Avant de prendre la route, demandez le dossier : vous saurez exactement ce que vous venez voir.</p>
+        <p>Bernard vous reçoit sur rendez-vous et vous fait faire le tour complet, de la salle des machines jusqu’à l’île.</p>
+        <p>Le mieux est de demander d’abord le dossier : vous saurez ce que vous venez voir.</p>
       </div>
+      <p class="contact__prix">455 000 €<span>Vente directe par la famille.</span></p>
       <ul>
         <li>Plans des bâtiments et plan du domaine</li>
         <li>Diagnostics techniques d’avril 2026</li>
@@ -292,7 +298,7 @@
     </div>
     <div>
       <p>Vente directe par les propriétaires. Prix : 455 000 €. Bien non soumis au diagnostic de performance énergétique. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : <a href="https://www.georisques.gouv.fr" rel="noopener">www.georisques.gouv.fr</a>.</p>
-      <p>Les photographies ont été retouchées : lumière, saison, rangement des pièces, entretien des abords. Les bâtiments et leurs volumes sont ceux que vous verrez sur place. Les images signalées « Projection », fixes ou animées, montrent un aménagement possible, pas l’état actuel, et ne sont pas contractuelles. Les gravures du moulin, du domaine et du rouet sont dessinées d’après les photographies ; les autres sont des illustrations.</p>
+      <p>Certaines images montrent un aménagement possible du domaine, et non son état actuel.</p>
     </div>
   </div>
 </footer>

@@ -19,15 +19,15 @@
   <div class="cadre entete__int">
     <a class="entete__marque" href="index.html">La Roche-Berland</a>
     <nav class="entete__nav" id="navigation" aria-label="Sections de la page">
+      <a href="#domaine">Le domaine</a>
       <a href="#moulin">Le moulin</a>
       <a href="#maison">La maison</a>
       <a href="#riviere">La rivière</a>
-      <a href="#domaine">Le domaine</a>
-      <a href="#etat">État des lieux</a>
+      <a href="#etat">Les travaux</a>
       <a href="#situation">Situation</a>
       <a href="visite/index.html">Visite guidée</a>
+      <a class="entete__dossier" href="#contact">Demander le dossier</a>
     </nav>
-    <span class="entete__prix">455 000 €</span>
     <a class="bouton" href="#contact">Demander le dossier</a>
     <button class="entete__menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   </div>
@@ -59,8 +59,8 @@
     <div class="arrivee__texte">
       <h2 class="titre">On l’entend avant de le voir</h2>
       <div class="recit">
-        <p>Deux chemins privés mènent au domaine, un sur chaque rive. Avant d’apercevoir les toits, on entend l’eau franchir le déversoir. Puis la cour s’ouvre : le moulin et sa grande roue, la maison de maître, les granges en tuffeau adossées à la falaise. En contrebas, la Claise fait le tour d’une île.</p>
-        <p>Nos parents ont acheté le moulin en 1968. Trois générations y ont passé leurs étés, entre la rivière, les prés et la salle des machines. Nous cherchons aujourd’hui ceux qui prendront la suite.</p>
+        <p>On arrive par un chemin privé, et c’est le bruit de l’eau sur le déversoir qui annonce le moulin, bien avant les toits. La cour s’ouvre ensuite sur la grande roue, la maison de maître et les granges en tuffeau adossées à la falaise. En contrebas, la Claise fait le tour d’une île.</p>
+        <p>Nos parents ont acheté le moulin en 1968 et trois générations y ont passé tous leurs étés. Nous le vendons aujourd’hui, et nous aimerions qu’il aille à des gens qui en profiteront autant que nous.</p>
       </div>
     </div>
     <div class="arrivee__roue">
@@ -70,26 +70,49 @@
   </div>
 </section>
 
-<section class="bloc bloc--serre craie" aria-labelledby="t-fiche">
-  <div class="cadre grille notice">
-    <div class="notice__tete">
-      <h2 class="sous-titre" id="t-fiche">Le domaine en quelques lignes</h2>
-      <img class="gravure" src="assets/img/grav-moulin-700.webp" srcset="assets/img/grav-moulin-700.webp 700w, assets/img/grav-moulin-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 38vw" width="2305" height="1545" alt="Gravure : le moulin et sa roue à aubes au pignon, l’aile basse et les arbres du coteau" loading="lazy" decoding="async">
+<section class="survol" id="domaine" data-survol>
+  <div class="survol__ecran">
+    <div class="survol__plan"><div class="survol__toile"><img src="assets/img/plan-domaine-2200.webp" srcset="assets/img/plan-domaine-800.webp 800w, assets/img/plan-domaine-1400.webp 1400w, assets/img/plan-domaine-2200.webp 2200w" sizes="(max-width: 900px) 320vw, 170vw" width="2400" height="1070" alt="Vue aérienne du domaine : les parcelles tracées en jaune de part et d'autre de la Claise, les bâtiments numérotés de 1 à 4" loading="lazy" decoding="async"></div></div>
+    <div class="cadre survol__int">
+      <h2 class="titre">Six hectares d’un seul tenant</h2>
+      <ol class="survol__arrets">
+        <li data-x="0.5" data-y="0.5" data-z="1" data-entier>
+          <div class="survol__mots"><h3>Vu du ciel</h3><p>Le trait jaune suit les limites du domaine : 6,2 hectares, sans voisin direct. La Claise le traverse d’ouest en est.</p></div>
+        </li>
+        <li data-x="0.515" data-y="0.228" data-z="1.5">
+          <figure class="survol__photo"><img src="assets/img/hero-aerien-1400.webp" srcset="assets/img/hero-aerien-800.webp 800w, assets/img/hero-aerien-1400.webp 1400w, assets/img/hero-aerien-2200.webp 2200w" sizes="(max-width: 860px) 92vw, 30vw" width="3504" height="2336" alt="La cour vue du ciel : le moulin, la maison de maître et l’aile des dépendances" loading="lazy" decoding="async"></figure>
+          <div class="survol__mots"><h3>La cour</h3><p>Le moulin (1), la maison de maître (2) et l’aile des dépendances (3) se font face au pied du coteau. La grange du pré (4) est un peu à l’écart.</p></div>
+        </li>
+        <li data-x="0.25" data-y="0.29" data-z="1.4">
+          <figure class="survol__photo"><img src="assets/img/pre-abri-1400.webp" srcset="assets/img/pre-abri-800.webp 800w, assets/img/pre-abri-1400.webp 1400w, assets/img/pre-abri-2200.webp 2200w" sizes="(max-width: 860px) 92vw, 30vw" width="2336" height="1744" alt="Un pré du domaine et sa petite grange en pierre, au pied du coteau" loading="lazy" decoding="async"></figure>
+          <div class="survol__mots"><h3>Les prés de l’ouest</h3><p>À l’ouest de la cour, le terrain longe la Claise sur plus de deux cents mètres. Les prairies sont libres de tout bail.</p></div>
+        </li>
+        <li data-x="0.7" data-y="0.42" data-z="1.45">
+          <figure class="survol__photo"><img src="assets/img/riviere-1400.webp" srcset="assets/img/riviere-800.webp 800w, assets/img/riviere-1400.webp 1400w, assets/img/riviere-2200.webp 2200w" sizes="(max-width: 860px) 92vw, 30vw" width="2336" height="1744" alt="La Claise sous les arbres" loading="lazy" decoding="async"></figure>
+          <div class="survol__mots"><h3>L’île</h3><p>À l’est, un bras de la Claise se détache de la rivière et dessine l’île du domaine.</p></div>
+        </li>
+        <li data-x="0.45" data-y="0.62" data-z="1.4">
+          <figure class="survol__photo"><img src="assets/img/passerelle-1400.webp" srcset="assets/img/passerelle-800.webp 800w, assets/img/passerelle-1400.webp 1400w, assets/img/passerelle-2200.webp 2200w" sizes="(max-width: 860px) 92vw, 30vw" width="2336" height="1744" alt="La passerelle privée qui enjambe la Claise" loading="lazy" decoding="async"></figure>
+          <div class="survol__mots"><h3>L’autre rive</h3><p>Le domaine continue de l’autre côté de l’eau. On y passe par la passerelle et les deux ponts, sans sortir de chez soi.</p></div>
+        </li>
+        <li data-x="0.5" data-y="0.5" data-z="1.08">
+          <figure class="survol__photo"><img src="assets/img/chemin-1400.webp" srcset="assets/img/chemin-800.webp 800w, assets/img/chemin-1400.webp 1400w, assets/img/chemin-2200.webp 2200w" sizes="(max-width: 860px) 92vw, 30vw" width="2336" height="1744" alt="Le chemin privé qui mène au moulin, sous les arbres" loading="lazy" decoding="async"></figure>
+          <div class="survol__mots"><h3>Les accès</h3><p>Deux chemins privés mènent à la cour, un par le nord, un par le sud. Aucun droit de passage ne traverse la propriété.</p></div>
+        </li>
+      </ol>
     </div>
-    <dl class="fiche">
-      <div><dt>Le moulin</dt><dd>Reconstruit en 1846 sur un site attesté dès 1495</dd></div>
-      <div><dt>Le terrain</dt><dd>6,2 hectares d’un seul tenant, sans voisin direct ni servitude de passage</dd></div>
-      <div><dt>La rivière</dt><dd>Les deux rives de la Claise, près d’un kilomètre de berges et une île</dd></div>
-      <div><dt>Les maisons</dt><dd>Environ 362 m² habitables, 12 pièces dont 9 chambres, dans trois bâtiments</dd></div>
-      <div><dt>La roue</dt><dd>Une roue Poncelet de 5,46 m, en place, et la machinerie complète</dd></div>
-      <div><dt>Le droit d’eau</dt><dd>Fondé en titre, reconnu par l’administration le 24 janvier 2022</dd></div>
-      <div><dt>Les accès</dt><dd>Deux chemins privés indépendants, un au nord, un au sud</dd></div>
-      <div><dt>Le prix</dt><dd>455 000 €, vente directe par la famille</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="bloc" id="moulin">
+<figure class="plein plein--titre" id="moulin">
+  <img src="assets/img/engrenages-1400.webp" srcset="assets/img/engrenages-800.webp 800w, assets/img/engrenages-1400.webp 1400w, assets/img/engrenages-2200.webp 2200w" sizes="100vw" width="2336" height="1744" alt="Gros plan sur les engrenages d’origine, en fonte et en bois, sous le plancher des meules" loading="lazy" decoding="async">
+  <div class="plein__titre"><div class="cadre">
+    <h2 class="titre">Tout le mécanisme est encore là</h2>
+    <p>Le moulin a cessé de moudre, mais personne n’a rien démonté.</p>
+  </div></div>
+</figure>
+
+<section class="bloc">
   <div class="cadre">
     <div class="grille duo duo--large">
       <figure class="duo__image">
@@ -97,23 +120,13 @@
         <figcaption>La salle des machines, 41 m² au rez-de-chaussée du moulin.</figcaption>
       </figure>
       <div class="duo__texte">
-        <h2 class="titre">La roue tourne toujours</h2>
+        <h3 class="sous-titre">Et la roue tourne toujours</h3>
         <div class="texte">
-          <p>Rien n’a été démonté. Les rouets de fonte, les meules, les poulies et les courroies occupent trois niveaux, de la salle des machines jusqu’aux greniers. On suit encore le chemin du grain, comme en 1846.</p>
-          <p>Dehors, la roue Poncelet prend l’eau du bief. Le barrage a été réparé et remis en eau en 2023.</p>
+          <p>Les rouets de fonte, les meules, les poulies et les courroies sont à leur place, sur trois niveaux. On peut encore suivre le trajet du grain, de la salle des machines jusqu’aux greniers.</p>
+          <p>Dehors, la roue Poncelet prend l’eau du bief : 5,46 mètres de diamètre, quarante aubes. Le barrage a été réparé et remis en eau en 2023.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<figure class="plein">
-  <img src="assets/img/engrenages-1400.webp" srcset="assets/img/engrenages-800.webp 800w, assets/img/engrenages-1400.webp 1400w, assets/img/engrenages-2200.webp 2200w" sizes="100vw" width="2336" height="1744" alt="Gros plan sur les engrenages d’origine, en fonte et en bois, sous le plancher des meules" loading="lazy" decoding="async" data-zoom="assets/img/engrenages-2200.webp">
-  <figcaption>Le grand rouet et ses dents de bois, sous le plancher des meules.</figcaption>
-</figure>
-
-<section class="bloc">
-  <div class="cadre">
     <div class="grille duo duo--inverse">
       <figure class="duo__image">
         <img src="assets/img/salle-a-manger-1400.webp" srcset="assets/img/salle-a-manger-800.webp 800w, assets/img/salle-a-manger-1400.webp 1400w, assets/img/salle-a-manger-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2336" height="1744" alt="La salle à manger du moulin : grande cheminée de pierre, poutres, table de ferme" loading="lazy" decoding="async" data-zoom="assets/img/salle-a-manger-2200.webp">
@@ -122,7 +135,7 @@
       <div class="duo__texte">
         <h3 class="sous-titre">Un moulin où l’on vit</h3>
         <div class="texte">
-          <p>À côté des machines, le moulin est une maison. La salle à manger de 30 m² réunit les grandes tablées devant la cheminée. La véranda en arche, 21 m², ouvre d’un côté sur la cour, de l’autre sur la prairie.</p>
+          <p>Le moulin est aussi une maison. On y prend ses repas dans une salle à manger de 30 m², devant la cheminée, ou dans la véranda en arche, qui donne d’un côté sur la cour et de l’autre sur la prairie.</p>
           <p>À l’étage, trois chambres, dont une chambre-salon de 32 m² avec sa terrasse.</p>
         </div>
       </div>
@@ -150,7 +163,7 @@
       <div class="duo__texte">
         <h2 class="titre">La maison de maître</h2>
         <div class="texte">
-          <p>De l’autre côté de la cour, une maison du XIXe siècle qui n’a pas été remise au goût du jour. Tomettes, poutres, cheminées, escalier à vis : tout est là.</p>
+          <p>De l’autre côté de la cour, la maison de maître date du XIXe siècle et n’a jamais été refaite : les tomettes, les poutres, les cheminées et l’escalier à vis sont ceux d’origine.</p>
           <p>Au rez-de-chaussée, un séjour de 34 m² et une chambre de 31 m², chacun avec sa cheminée, une salle de bains et un bureau. Au premier, deux chambres, une salle d’eau et un grenier de 45 m². Au second, une chambre de 38 m² sous la charpente.</p>
         </div>
       </div>
@@ -173,8 +186,8 @@
       <div class="duo__texte">
         <h3 class="sous-titre">Les dépendances et les caves</h3>
         <div class="texte">
-          <p>Un préau de 36 m² relie la maison à l’aile des dépendances. Deux chambres y sont déjà aménagées. Viennent ensuite les granges, les anciennes étables, une écurie de 68 m² et un auvent avec mezzanine.</p>
-          <p>Dans la falaise de tuffeau, deux grandes caves gardent la même fraîcheur toute l’année. Le vin s’y plaît.</p>
+          <p>Un préau de 36 m² relie la maison à l’aile des dépendances, où deux chambres sont déjà aménagées. Suivent les granges, les anciennes étables, une écurie de 68 m² et un auvent avec mezzanine.</p>
+          <p>Dans la falaise de tuffeau, deux grandes caves restent fraîches toute l’année.</p>
         </div>
       </div>
     </div>
@@ -196,7 +209,7 @@
     <div>
       <h2 class="titre">La Claise pour seule voisine</h2>
       <div class="texte recit">
-        <p>Le domaine tient les deux rives. Une passerelle et deux ponts privés relient les prés, les bois, le verger et l’île. On met le canoë à l’eau depuis la berge, on pêche à l’ombre, on déjeune sur l’île.</p>
+        <p>Le domaine tient les deux rives sur près d’un kilomètre. Une passerelle et deux ponts privés relient les prés, les bois, le verger et l’île. L’été, on met le canoë à l’eau depuis la berge et on va déjeuner sur l’île.</p>
       </div>
     </div>
     <div class="fil__commandes">
@@ -217,11 +230,11 @@
   </div>
 </section>
 
-<section class="bloc bloc--serre" aria-labelledby="t-faune">
+<section class="bloc bloc--serre" aria-labelledby="t-faune" style="padding-bottom:0">
   <div class="cadre grille faune">
     <div class="faune__texte">
       <h3 class="sous-titre" id="t-faune">Ceux qui vivent déjà là</h3>
-      <p class="texte">Aux portes du Parc naturel régional de la Brenne, le site est inventorié comme zone naturelle d’intérêt écologique. Le castor, les oiseaux de rivière et le grand rhinolophe, une chauve-souris rare, y vivent tranquilles.</p>
+      <p class="texte">Le domaine est aux portes du Parc naturel régional de la Brenne, et le site est inventorié pour sa faune. Le castor y a ses habitudes, comme le grand rhinolophe, une chauve-souris devenue rare.</p>
     </div>
     <figure class="faune__castor">
       <img class="gravure" src="assets/img/grav-castor-700.webp" srcset="assets/img/grav-castor-700.webp 700w, assets/img/grav-castor-1200.webp 1200w" sizes="(max-width: 900px) 60vw, 30vw" width="2104" height="1467" alt="Gravure : un castor d’Europe sur la berge, près d’une branche de saule" loading="lazy" decoding="async">
@@ -234,29 +247,10 @@
   </div>
 </section>
 
-<section class="bloc sombre" id="domaine">
-  <div class="cadre grille plan">
-    <div class="plan__tete">
-      <h2 class="titre">Six hectares d’un seul tenant</h2>
-      <p class="texte attenue">Les limites du domaine sont tracées en jaune. La Claise le traverse d’ouest en est et enserre l’île.</p>
-    </div>
-    <ol class="plan__legende">
-      <li><b>1</b><span>Le moulin et sa roue</span></li>
-      <li><b>2</b><span>La maison de maître</span></li>
-      <li><b>3</b><span>Dépendances, granges et écurie</span></li>
-      <li><b>4</b><span>La grange du pré</span></li>
-    </ol>
-    <figure class="plan__carte">
-      <img src="assets/img/plan-domaine-1400.webp" srcset="assets/img/plan-domaine-800.webp 800w, assets/img/plan-domaine-1400.webp 1400w, assets/img/plan-domaine-2200.webp 2200w" sizes="100vw" width="2400" height="1070" alt="Plan du domaine sur photographie aérienne : parcelles tracées en jaune de part et d’autre de la Claise, bâtiments numérotés de 1 à 4" loading="lazy" decoding="async" data-zoom="assets/img/plan-domaine-2200.webp">
-    </figure>
-    <p class="plan__aide">Faites glisser le plan pour le parcourir.</p>
-  </div>
-</section>
-
 <section class="bloc" id="projets">
   <div class="cadre">
-    <h2 class="titre">À chacun son moulin</h2>
-    <p class="recit texte" style="margin-top:1.5rem">Maison de famille, on vient de la décrire. Mais le domaine se prête à d’autres vies. En voici trois, regardées de près.</p>
+    <h2 class="titre">Trois façons de l’habiter</h2>
+    <p class="recit texte" style="margin-top:1.5rem">On peut en faire une maison de famille, comme nous. On peut aussi y installer ses chevaux, y recevoir, ou remettre la roue au travail. Nous avons regardé ces trois idées de près.</p>
     <ul class="voies">
       <li><a class="voie" href="chevaux/index.html">
         <img class="gravure" src="assets/img/grav-cheval-700.webp" srcset="assets/img/grav-cheval-700.webp 700w, assets/img/grav-cheval-1200.webp 1200w" sizes="(max-width: 860px) 7rem, 15rem" width="2101" height="1392" alt="" loading="lazy" decoding="async">
@@ -280,10 +274,10 @@
 <section class="bloc craie" id="etat">
   <div class="cadre grille">
     <div class="etat__tete">
-      <h2 class="titre">L’état des lieux, sans détour</h2>
+      <h2 class="titre">Ce qui est fait, ce qui reste à faire</h2>
       <div class="recit">
-        <p>Le domaine est entretenu depuis 1968. Il n’a pas été rénové. Ceux qui l’ont visité nous l’ont dit : la question, ce sont les travaux.</p>
-        <p>Alors voici ce qui est fait, ce qui reste à faire, et les devis que nous avons reçus. Vous les trouverez dans le dossier, avec les diagnostics.</p>
+        <p>Le domaine est entretenu depuis 1968, mais il n’a pas été rénové, et tous ceux qui l’ont visité nous ont posé la même question : combien de travaux ?</p>
+        <p>Voici la réponse, poste par poste. Les devis et les diagnostics sont dans le dossier.</p>
       </div>
     </div>
     <div class="etat__listes">
@@ -316,14 +310,14 @@
     <div class="archives__texte">
       <h2 class="titre">Depuis 1968</h2>
       <div class="recit">
-        <p>Le moulin figure sur la carte de Cassini, au XVIIIe siècle. Les archives le citent dès 1495. Il a été rebâti en 1846, et nos parents l’ont acheté cent vingt-deux ans plus tard.</p>
-        <p>Il y a eu des chevaux dans les prés, des tablées dans la cour, des enfants dans la rivière. Nous vous raconterons le reste sur place.</p>
+        <p>Le moulin figure sur la carte de Cassini, au XVIIIe siècle, et les archives le mentionnent dès 1495. Il a été rebâti en 1846. Nos parents l’ont acheté en 1968.</p>
+        <p>Depuis, il y a eu des chevaux dans les prés, de grandes tablées dans la cour et beaucoup d’enfants dans la rivière. Nous vous raconterons le reste sur place.</p>
       </div>
     </div>
     <div class="archives__photos">
       <figure>
         <img src="assets/img/archive-chevaux-1992-1400.webp" srcset="assets/img/archive-chevaux-1992-800.webp 800w, assets/img/archive-chevaux-1992-1400.webp 1400w, assets/img/archive-chevaux-1992-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 54vw" width="2400" height="1607" alt="Photographie de 1992 : des chevaux dans une prairie en pente du domaine, un homme près de la clôture" loading="lazy" decoding="async" data-zoom="assets/img/archive-chevaux-1992-2200.webp">
-        <figcaption>Juin 1992, dans les prés. Photographie de famille, non retouchée.</figcaption>
+        <figcaption>Juin 1992, dans les prés.</figcaption>
       </figure>
       <figure>
         <img src="assets/img/allee-ete-1400.webp" srcset="assets/img/allee-ete-800.webp 800w, assets/img/allee-ete-1400.webp 1400w, assets/img/allee-ete-2200.webp 2200w" sizes="(max-width: 860px) 92vw, 30vw" width="2336" height="1744" alt="L’allée du domaine un jour d’été, un chien couché au milieu du chemin" loading="lazy" decoding="async" data-zoom="assets/img/allee-ete-2200.webp">
@@ -342,17 +336,18 @@
     <div class="situation__tete">
       <h2 class="titre">Entre Touraine et Berry</h2>
       <div class="texte">
-        <p>Bossay-sur-Claise, au sud de l’Indre-et-Loire. La campagne, sans être loin de tout : une gare TGV à quarante minutes, deux aéroports à une heure, avec des vols directs pour Londres.</p>
+        <p>Bossay-sur-Claise est au sud de l’Indre-et-Loire, à la limite du Berry. C’est la vraie campagne, mais la gare TGV de Châtellerault est à quarante minutes, et les aéroports de Tours et de Poitiers à une heure, avec des vols directs pour Londres.</p>
       </div>
       <dl class="trajets">
-        <div><dt>Commerces de Preuilly-sur-Claise</dt><dd>15 min</dd></div>
-        <div><dt>Thermes de La Roche-Posay</dt><dd>20 min</dd></div>
-        <div><dt>Gare TGV de Châtellerault</dt><dd>40 min</dd></div>
-        <div><dt>Loches</dt><dd>45 min</dd></div>
-        <div><dt>Poitiers et son aéroport</dt><dd>1 h</dd></div>
-        <div><dt>Tours et son aéroport</dt><dd>1 h 10</dd></div>
-        <div><dt>Paris, par la route</dt><dd>3 h 15</dd></div>
+        <div data-ville="Preuilly"><dt>Commerces de Preuilly-sur-Claise</dt><dd>15 min</dd></div>
+        <div data-ville="La Roche-Posay"><dt>Thermes de La Roche-Posay</dt><dd>20 min</dd></div>
+        <div data-ville="Châtellerault"><dt>Gare TGV de Châtellerault</dt><dd>40 min</dd></div>
+        <div data-ville="Loches"><dt>Loches</dt><dd>45 min</dd></div>
+        <div data-ville="Poitiers"><dt>Poitiers et son aéroport</dt><dd>1 h</dd></div>
+        <div data-ville="Tours"><dt>Tours et son aéroport</dt><dd>1 h 10</dd></div>
+        <div data-ville="Paris"><dt>Paris, par la route</dt><dd>3 h 15</dd></div>
       </dl>
+      <p class="trajets__aide note">Choisissez une destination, le trajet se trace sur la carte.</p>
     </div>
     <figure class="situation__carte">
       <svg class="carte" viewBox="-6 -4 678 512" role="img" aria-labelledby="carte-titre">
@@ -387,8 +382,26 @@
 <text class="carte__ici" x="316.5" y="304.3">Le moulin</text>
 </svg>
 
-      <figcaption>Carte schématique. Les cercles marquent 25 et 50 km à vol d’oiseau ; les temps de trajet sont donnés en voiture.</figcaption>
+      <figcaption>Les cercles sont à 25 et 50 km du moulin. Les temps de trajet sont donnés en voiture.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="bloc bloc--serre craie" aria-labelledby="t-fiche">
+  <div class="cadre grille notice">
+    <div class="notice__tete">
+      <h2 class="sous-titre" id="t-fiche">Le domaine en quelques lignes</h2>
+      <img class="gravure" src="assets/img/grav-moulin-700.webp" srcset="assets/img/grav-moulin-700.webp 700w, assets/img/grav-moulin-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 38vw" width="2305" height="1545" alt="Gravure : le moulin et sa roue à aubes au pignon, l’aile basse et les arbres du coteau" loading="lazy" decoding="async">
+    </div>
+    <dl class="fiche">
+      <div><dt>Le moulin</dt><dd>Reconstruit en 1846 sur un site attesté dès 1495</dd></div>
+      <div><dt>Le terrain</dt><dd>6,2 hectares d’un seul tenant, sans voisin direct ni servitude de passage</dd></div>
+      <div><dt>La rivière</dt><dd>Les deux rives de la Claise, près d’un kilomètre de berges et une île</dd></div>
+      <div><dt>Les maisons</dt><dd>Environ 362 m² habitables, 12 pièces dont 9 chambres, dans trois bâtiments</dd></div>
+      <div><dt>La roue</dt><dd>Une roue Poncelet de 5,46 m, en place, et la machinerie complète</dd></div>
+      <div><dt>Le droit d’eau</dt><dd>Fondé en titre, reconnu par l’administration le 24 janvier 2022</dd></div>
+      <div><dt>Les accès</dt><dd>Deux chemins privés indépendants, un au nord, un au sud</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -397,7 +410,7 @@
   <div class="cadre">
     <div class="invitation__int">
       <h2 class="titre">Faites le tour du domaine</h2>
-      <p class="recit">Douze étapes, du chemin d’arrivée jusqu’à la rivière. Quelques minutes, depuis votre fauteuil.</p>
+      <p class="recit">Douze étapes, du chemin d’arrivée jusqu’à la rivière. Vous faites défiler, la caméra avance.</p>
       <a class="bouton bouton--clair" href="visite/index.html">Commencer la visite guidée</a>
     </div>
   </div>
@@ -408,9 +421,10 @@
     <div class="contact__texte">
       <h2 class="titre">Venir voir le moulin</h2>
       <div class="recit">
-        <p>Bernard vous reçoit sur rendez-vous et vous fait faire le tour du domaine, de la salle des machines jusqu’à l’île.</p>
-        <p>Avant de prendre la route, demandez le dossier : vous saurez exactement ce que vous venez voir.</p>
+        <p>Bernard vous reçoit sur rendez-vous et vous fait faire le tour complet, de la salle des machines jusqu’à l’île.</p>
+        <p>Le mieux est de demander d’abord le dossier : vous saurez ce que vous venez voir.</p>
       </div>
+      <p class="contact__prix">455 000 €<span>Vente directe par la famille.</span></p>
       <ul>
         <li>Plans des bâtiments et plan du domaine</li>
         <li>Diagnostics techniques d’avril 2026</li>
@@ -479,7 +493,7 @@
     </div>
     <div>
       <p>Vente directe par les propriétaires. Prix : 455 000 €. Bien non soumis au diagnostic de performance énergétique. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : <a href="https://www.georisques.gouv.fr" rel="noopener">www.georisques.gouv.fr</a>.</p>
-      <p>Les photographies ont été retouchées : lumière, saison, rangement des pièces, entretien des abords. Les bâtiments et leurs volumes sont ceux que vous verrez sur place. Les images signalées « Projection », fixes ou animées, montrent un aménagement possible, pas l’état actuel, et ne sont pas contractuelles. Les gravures du moulin, du domaine et du rouet sont dessinées d’après les photographies ; les autres sont des illustrations.</p>
+      <p>Certaines images montrent un aménagement possible du domaine, et non son état actuel.</p>
     </div>
   </div>
 </footer>
